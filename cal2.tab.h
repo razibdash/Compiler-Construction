@@ -38,8 +38,39 @@
    /* Put the tokens into the symbol table, so that GDB and other debuggers
       know about them.  */
    enum yytokentype {
-     NUM = 258,
-     ADD = 259
+     IF = 258,
+     ELSE = 259,
+     SWITCH = 260,
+     CASE = 261,
+     DEFAULT = 262,
+     BREAK = 263,
+     ASSIGN = 264,
+     INCLUDE = 265,
+     PRINTF = 266,
+     RETURN = 267,
+     MAIN = 268,
+     COLON = 269,
+     COMA = 270,
+     NOT_E = 271,
+     AND = 272,
+     SINGLE_QUOTE = 273,
+     SEMI = 274,
+     STRING_LITERAL = 275,
+     LP = 276,
+     RP = 277,
+     LCB = 278,
+     RCB = 279,
+     ADD = 280,
+     SUB = 281,
+     MUL = 282,
+     DIV = 283,
+     INT_TYPE = 284,
+     SCANF = 285,
+     CHAR_TYPE = 286,
+     FLOAT_NUM = 287,
+     INT_NUM = 288,
+     ID = 289,
+     UNKNOWN = 290
    };
 #endif
 

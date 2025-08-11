@@ -102,8 +102,39 @@ int yylex();
    /* Put the tokens into the symbol table, so that GDB and other debuggers
       know about them.  */
    enum yytokentype {
-     NUM = 258,
-     ADD = 259
+     IF = 258,
+     ELSE = 259,
+     SWITCH = 260,
+     CASE = 261,
+     DEFAULT = 262,
+     BREAK = 263,
+     ASSIGN = 264,
+     INCLUDE = 265,
+     PRINTF = 266,
+     RETURN = 267,
+     MAIN = 268,
+     COLON = 269,
+     COMA = 270,
+     NOT_E = 271,
+     AND = 272,
+     SINGLE_QUOTE = 273,
+     SEMI = 274,
+     STRING_LITERAL = 275,
+     LP = 276,
+     RP = 277,
+     LCB = 278,
+     RCB = 279,
+     ADD = 280,
+     SUB = 281,
+     MUL = 282,
+     DIV = 283,
+     INT_TYPE = 284,
+     SCANF = 285,
+     CHAR_TYPE = 286,
+     FLOAT_NUM = 287,
+     INT_NUM = 288,
+     ID = 289,
+     UNKNOWN = 290
    };
 #endif
 
@@ -121,7 +152,7 @@ typedef int YYSTYPE;
 
 
 /* Line 264 of yacc.c  */
-#line 125 "cal2.tab.c"
+#line 156 "cal2.tab.c"
 
 #ifdef short
 # undef short
@@ -334,22 +365,22 @@ union yyalloc
 #endif
 
 /* YYFINAL -- State number of the termination state.  */
-#define YYFINAL  4
+#define YYFINAL  5
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   3
+#define YYLAST   72
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  5
+#define YYNTOKENS  36
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  2
+#define YYNNTS  13
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  2
+#define YYNRULES  16
 /* YYNRULES -- Number of states.  */
-#define YYNSTATES  6
+#define YYNSTATES  66
 
 /* YYTRANSLATE(YYLEX) -- Bison symbol number corresponding to YYLEX.  */
 #define YYUNDEFTOK  2
-#define YYMAXUTOK   259
+#define YYMAXUTOK   290
 
 #define YYTRANSLATE(YYX)						\
   ((unsigned int) (YYX) <= YYMAXUTOK ? yytranslate[YYX] : YYUNDEFTOK)
@@ -382,7 +413,11 @@ static const yytype_uint8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     1,     2,     3,     4
+       2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
+       5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
+      15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
+      25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
+      35
 };
 
 #if YYDEBUG
@@ -390,19 +425,29 @@ static const yytype_uint8 yytranslate[] =
    YYRHS.  */
 static const yytype_uint8 yyprhs[] =
 {
-       0,     0,     3
+       0,     0,     3,     5,     8,    10,    21,    25,    34,    40,
+      49,    56,    59,    61,    67,    78,    80
 };
 
 /* YYRHS -- A `-1'-separated list of the rules' RHS.  */
 static const yytype_int8 yyrhs[] =
 {
-       6,     0,    -1,     3,     4,     3,    -1
+      37,     0,    -1,    38,    -1,    39,    40,    -1,    10,    -1,
+      29,    13,    21,    22,    23,    41,    42,    43,    44,    45,
+      -1,    31,    48,    19,    -1,    29,    48,     9,    33,    15,
+      29,     9,    33,    -1,    11,    21,    20,    22,    19,    -1,
+      30,    21,    20,    15,    17,    48,    22,    19,    -1,     5,
+      21,    48,    22,    23,    46,    -1,    46,    47,    -1,    47,
+      -1,     6,    18,    25,    18,    14,    -1,    11,    21,    20,
+      15,    48,    25,    48,    22,    19,     8,    -1,    34,    -1,
+      33,    -1
 };
 
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    11,    11
+       0,    19,    19,    21,    23,    25,    27,    29,    31,    33,
+      35,    37,    38,    40,    42,    45,    45
 };
 #endif
 
@@ -411,7 +456,14 @@ static const yytype_uint8 yyrline[] =
    First, the terminals, then, starting at YYNTOKENS, nonterminals.  */
 static const char *const yytname[] =
 {
-  "$end", "error", "$undefined", "NUM", "ADD", "$accept", "cal", 0
+  "$end", "error", "$undefined", "IF", "ELSE", "SWITCH", "CASE",
+  "DEFAULT", "BREAK", "ASSIGN", "INCLUDE", "PRINTF", "RETURN", "MAIN",
+  "COLON", "COMA", "NOT_E", "AND", "SINGLE_QUOTE", "SEMI",
+  "STRING_LITERAL", "LP", "RP", "LCB", "RCB", "ADD", "SUB", "MUL", "DIV",
+  "INT_TYPE", "SCANF", "CHAR_TYPE", "FLOAT_NUM", "INT_NUM", "ID",
+  "UNKNOWN", "$accept", "program", "stmts", "header_statemnt", "main_fun",
+  "insial_st", "assint_st", "prnt_st", "scn_st", "swt_st", "case_list",
+  "case_stmt", "expr", 0
 };
 #endif
 
@@ -420,20 +472,25 @@ static const char *const yytname[] =
    token YYLEX-NUM.  */
 static const yytype_uint16 yytoknum[] =
 {
-       0,   256,   257,   258,   259
+       0,   256,   257,   258,   259,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,   281,   282,   283,   284,
+     285,   286,   287,   288,   289,   290
 };
 # endif
 
 /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
 static const yytype_uint8 yyr1[] =
 {
-       0,     5,     6
+       0,    36,    37,    38,    39,    40,    41,    42,    43,    44,
+      45,    46,    46,    46,    47,    48,    48
 };
 
 /* YYR2[YYN] -- Number of symbols composing right hand side of rule YYN.  */
 static const yytype_uint8 yyr2[] =
 {
-       0,     2,     3
+       0,     2,     1,     2,     1,    10,     3,     8,     5,     8,
+       6,     2,     1,     5,    10,     1,     1
 };
 
 /* YYDEFACT[STATE-NAME] -- Default rule to reduce with in state
@@ -441,27 +498,41 @@ static const yytype_uint8 yyr2[] =
    means the default is an error.  */
 static const yytype_uint8 yydefact[] =
 {
-       0,     0,     0,     0,     1,     2
+       0,     4,     0,     2,     0,     1,     0,     3,     0,     0,
+       0,     0,     0,     0,    16,    15,     0,     0,     0,     6,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     5,     0,     0,     0,     0,     0,     8,     0,     0,
+       0,     0,     0,     7,     0,     0,     0,     0,     0,    10,
+      12,     9,     0,     0,    11,     0,     0,     0,     0,    13,
+       0,     0,     0,     0,     0,    14
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-      -1,     2
+      -1,     2,     3,     4,     7,    13,    18,    22,    26,    31,
+      49,    50,    16
 };
 
 /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
    STATE-NUM.  */
-#define YYPACT_NINF -4
+#define YYPACT_NINF -32
 static const yytype_int8 yypact[] =
 {
-      -3,    -2,     1,     0,    -4,    -4
+      -6,   -32,     5,   -32,   -22,   -32,    -4,   -32,   -13,   -12,
+     -11,   -20,   -31,   -16,   -32,   -32,    -3,   -31,     3,   -32,
+       6,    -2,   -10,    -8,     1,     2,    12,     7,     4,     8,
+       9,   -32,     0,    13,    16,   -31,    18,   -32,    17,    11,
+      10,   -31,    14,   -32,    20,    -5,    19,    21,    15,    24,
+     -32,   -32,    22,    25,   -32,    28,    33,    26,   -31,   -32,
+      27,   -31,    29,    30,    42,   -32
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -4,    -4
+     -32,   -32,   -32,   -32,   -32,   -32,   -32,   -32,   -32,   -32,
+     -32,    23,   -17
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]].  What to do in state STATE-NUM.  If
@@ -471,19 +542,39 @@ static const yytype_int8 yypgoto[] =
 #define YYTABLE_NINF -1
 static const yytype_uint8 yytable[] =
 {
-       1,     4,     3,     5
+      20,    47,    14,    15,     1,     5,    48,     6,     9,     8,
+      10,    12,    11,    17,    21,    23,    19,    30,    39,    24,
+      25,    28,    32,    29,    44,    27,    33,    40,    34,    36,
+      35,    38,    37,    42,    41,    48,    53,    45,    51,    52,
+      59,    60,    46,    43,    62,    56,    57,    55,    58,    64,
+      65,    63,    61,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,    54
 };
 
-static const yytype_uint8 yycheck[] =
+static const yytype_int8 yycheck[] =
 {
-       3,     0,     4,     3
+      17,     6,    33,    34,    10,     0,    11,    29,    21,    13,
+      22,    31,    23,    29,    11,     9,    19,     5,    35,    21,
+      30,    20,    15,    21,    41,    33,    22,     9,    20,    29,
+      21,    15,    19,    22,    17,    11,    21,    23,    19,    18,
+      14,    58,    22,    33,    61,    20,    18,    25,    15,    19,
+       8,    22,    25,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    49
 };
 
 /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
    symbol of state STATE-NUM.  */
 static const yytype_uint8 yystos[] =
 {
-       0,     3,     6,     4,     0,     3
+       0,    10,    37,    38,    39,     0,    29,    40,    13,    21,
+      22,    23,    31,    41,    33,    34,    48,    29,    42,    19,
+      48,    11,    43,     9,    21,    30,    44,    33,    20,    21,
+       5,    45,    15,    22,    20,    21,    29,    19,    15,    48,
+       9,    17,    22,    33,    48,    23,    22,     6,    11,    46,
+      47,    19,    18,    21,    47,    25,    20,    18,    15,    14,
+      48,    25,    48,    22,    19,     8
 };
 
 #define yyerrok		(yyerrstatus = 0)
@@ -1303,17 +1394,10 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
-        case 2:
+      
 
 /* Line 1464 of yacc.c  */
-#line 11 "cal2.y"
-    {(yyval) = (yyvsp[(1) - (3)]) + (yyvsp[(3) - (3)]); printf("%d\n", (yyval));;}
-    break;
-
-
-
-/* Line 1464 of yacc.c  */
-#line 1317 "cal2.tab.c"
+#line 1401 "cal2.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -1525,17 +1609,17 @@ yyreturn:
 
 
 /* Line 1684 of yacc.c  */
-#line 13 "cal2.y"
+#line 47 "cal2.y"
 
-
-int main()
-{
-  yyparse();
-  printf("Parsing Finished");
-  return 0;
-}
 
 void yyerror(char *s)
 {
-    fprintf(stderr, "error: %s\n", s);
+    fprintf(stderr, "error: %s", s);
 }
+
+int main()
+{
+    yyparse();
+    printf("Parsing Finished\n");
+}
+
